@@ -6,3 +6,19 @@ RMI使代码能够调用在其他JVM中运行的对象。当通过RMI调用某�
 通常，以最简单和安全的方式发布一个被静态创建的对象，就是使用静态初始化器：public static Holder holder = new Holder(42).静态初始化器由JVM在类的初始阶段执行，由于JVM内在的同步，该机制确保了以这种方式初始化的对象（holder)可以被安全地发布。
 
 
+通过Collection SynXXX = Collections.SynchronizedXXX（Collection XXX）方法返回的集合是线程安全的，以后只能通过SynXXX访问原始的XXX，返回的SynXXX是线程安全的是因为SynXXX 里面对各种操作进行了同步。虽然SynXXX 是线程安全的，但是若要使用其迭代器iterator,则必须对SynXXX加锁访问（获取迭代器没有加锁），否则不能保证线程安全。
+
+public static <T> List<T> synchronizedList(List<T> list)返回指定列表支持的同步（线程安全的）列表。为了保证按顺序访问，必须通过返回的列表完成所有对底层实现列表的访问。
+在返回的列表上进行迭代时，用户必须手工在返回的列表上进行同步： 
+  List list = Collections.synchronizedList(new ArrayList());
+      ...
+  synchronized(list) {
+      Iterator i = list.iterator(); // Must be in synchronized block
+      while (i.hasNext())
+          foo(i.next());
+  }
+ 不遵从此建议将导致无法确定的行为。 
+如果指定列表是可序列化的，则返回的列表也将是可序列化的。 
+
+
+
