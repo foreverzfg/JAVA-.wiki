@@ -26,6 +26,8 @@ public static <T> List<T> synchronizedList(List<T> list)返回指定列表支持
 
 多个ExecutorCompletionService可以共享单一的Executor，因此一个明智的做法是为每个请求创建一个ExecutorCompletionService，每个新创建的ExecutorCompletionService共享一个公共的Executor。CompletionService里面的限时版本的invokeAll方法，可以在限定的时间内返回所有任务的处理结果，当所有任务都完成、调用纯种被中断或者超过时限时，限时版本的InvokeAll都会返回结果。超过时限后，任何尚未完成的任务都会被取消。作为InvokeAll的返回值，每个任务那么正常完成，要么被取消；客户端代码可以调用get或者IsCancelled来查明是属于哪一种情况。
 
+    每一个线程都有一个Boolean类型的中断状态：在中断的时候，这个中断状态被设置为true,Thread包含其他用于中断线程的方法，以前获取线程中断状态的方法。interrupt方法中断目标线程，isInterrupted方法返回目标线程的中断状态。静态的interrupted方法能够清除当前线程的中断状态，并返回它之前的值，他是清除中断状态的唯一的方法（也就意味着若线程被中断后，连续两次调用静态的interrupted方法返回的值不一样）。调用interrupt方法并不意味着必然停止目标线程正在进行的工作；它仅仅传递了请求中断的消息。当纯种在并不处于阻塞状态的情况下民生中断时，会设置线程的中断状态，然后一直等到被取消的活动获取中断状态，来检查是否发生了中断。通过棕榈的方法使中断变“粘”----如果不触发InterruptedException，中断状态会一直保持，直到有人特意去清除中断状态。
+
 
 
 
