@@ -31,7 +31,8 @@ public static <T> List<T> synchronizedList(List<T> list)返回指定列表支持
     线程的Sleep方法只是暂时停止执行（temporarily cease execution),但不会释放自己持有的锁。
 
     当通过ShutdownNow方法强行关闭一个ExecutorService时，它试图取消正在进行的任务，并返回那些已经提交但还没有开始的任务清单，这样，这些任务可以被日志记录或者存起来等待进一步的处理。
-
+     
+    普通线程与守护线程的区别在于线程退出时会发生什么，当一个普通线程退出时，JVM会检查一个运行中线程的详细清单，如果仅剩下守护线程，那么JVM会发起正常的退出。当JVM停止时，所有仍然存在的守护线程都会被抛弃---不会执行finally块，也不会释放栈---JVM直接退出。
 
 
 
