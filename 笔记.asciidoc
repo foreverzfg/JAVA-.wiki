@@ -28,7 +28,9 @@ public static <T> List<T> synchronizedList(List<T> list)返回指定列表支持
 
     每一个线程都有一个Boolean类型的中断状态：在中断的时候，这个中断状态被设置为true,Thread包含其他用于中断线程的方法，以前获取线程中断状态的方法。interrupt方法中断目标线程，isInterrupted方法返回目标线程的中断状态。静态的interrupted方法能够清除当前线程的中断状态，并返回它之前的值，他是清除中断状态的唯一的方法（也就意味着若线程被中断后，连续两次调用静态的interrupted方法返回的值不一样）。调用interrupt方法并不意味着必然停止目标线程正在进行的工作；它仅仅传递了请求中断的消息。当纯种在并不处于阻塞状态的情况下民生中断时，会设置线程的中断状态，然后一直等到被取消的活动获取中断状态，来检查是否发生了中断。通过棕榈的方法使中断变“粘”----如果不触发InterruptedException，中断状态会一直保持，直到有人特意去清除中断状态。
 
-    线程的Sleep方法只是暂时停止执行（temporarily cease execution),但不会释放自己持有的锁
+    线程的Sleep方法只是暂时停止执行（temporarily cease execution),但不会释放自己持有的锁。
+
+    当通过ShutdownNow方法强行关闭一个ExecutorService时，它试图取消正在进行的任务，并返回那些已经提交但还没有开始的任务清单，这样，这些任务可以被日志记录或者存起来等待进一步的处理。
 
 
 
